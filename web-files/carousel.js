@@ -1,65 +1,96 @@
-// Screen carousel: one screen at a time. Swipe, use the arrows or tabs, or press the arrow keys.
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Screen carousel: supports swipe, arrow buttons, tabs, and keyboard navigation
+(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('[data-carousel]').forEach(function (root) {
-    var track = root.querySelector('.carousel-track');
-    var slides = Array.prototype.slice.call(track.children);
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('.carousel-tab'));
-    var prev = root.querySelector('.carousel-btn.prev');
-    var next = root.querySelector('.carousel-btn.next');
-    var count = root.querySelector('.carousel-count');
-    var live = root.querySelector('[data-live]');
-    var n = slides.length;
-    var current = 0, ticking = false, locked = false, lockTimer = null;
-    if (n < 2) return;
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('.carousel-track');
+    if (!track) return;
 
-    function width() { return track.clientWidth; }
+    const slides = [...track.children];
+    const tabs = [...root.querySelectorAll('.carousel-tab')];
+    const prevBtn = root.querySelector('.carousel-btn.prev');
+    const nextBtn = root.querySelector('.carousel-btn.next');
+    const countEl = root.querySelector('.carousel-count');
+    const liveEl = root.querySelector('[data-live]');
+    const total = slides.length;
 
-    function setCurrent(i, announce) {
-      current = i;
-      tabs.forEach(function (t, k) {
-        if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    if (total < 2) return;
+
+    let current = 0;
+    let ticking = false;
+    let locked = false;
+    let lockTimer = null;
+
+    const getWidth = () => track.clientWidth;
+
+    const setCurrent = (index, announce) => {
+      current = index;
+
+      tabs.forEach((tab, i) => {
+        if (i === index) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
       });
-      slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-      if (count) count.textContent = (i + 1) + ' / ' + n;
-      if (live && announce) live.textContent = slides[i].getAttribute('aria-label');
-    }
 
-    function go(i) {
-      i = (i + n) % n;                                   // wraps around at both ends
-      locked = true;                                     // ignore scroll updates while it glides
+      slides.forEach((slide, i) => {
+        slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+
+      if (countEl) countEl.textContent = `${index + 1} / ${total}`;
+      if (liveEl && announce) liveEl.textContent = slides[index].getAttribute('aria-label');
+    };
+
+    const goTo = (targetIndex) => {
+      const nextIndex = (targetIndex + total) % total;
+      locked = true;
       clearTimeout(lockTimer);
-      lockTimer = setTimeout(function () { locked = false; }, 700);
-      track.scrollTo({ left: i * width(), behavior: reduce ? 'auto' : 'smooth' });
-      setCurrent(i, true);
-    }
+      lockTimer = setTimeout(() => {
+        locked = false;
+      }, 700);
 
-    // Keep the tabs and counter in step when the visitor swipes
-    track.addEventListener('scroll', function () {
-      if (locked || ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var i = Math.round(track.scrollLeft / width());
-        if (i !== current && i >= 0 && i < n) setCurrent(i, true);
+      track.scrollTo({
+        left: nextIndex * getWidth(),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
-    }, { passive: true });
 
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); go(0); }
-      else if (e.key === 'End') { e.preventDefault(); go(n - 1); }
+      setCurrent(nextIndex, true);
+    };
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (locked || ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const index = Math.round(track.scrollLeft / getWidth());
+          if (index !== current && index >= 0 && index < total) {
+            setCurrent(index, true);
+          }
+        });
+      },
+      { passive: true }
+    );
+
+    track.addEventListener('keydown', (e) => {
+      const keyMap = {
+        ArrowRight: () => goTo(current + 1),
+        ArrowLeft: () => goTo(current - 1),
+        Home: () => goTo(0),
+        End: () => goTo(total - 1),
+      };
+
+      if (keyMap[e.key]) {
+        e.preventDefault();
+        keyMap[e.key]();
+      }
     });
 
-    if (prev) prev.addEventListener('click', function () { go(current - 1); });
-    if (next) next.addEventListener('click', function () { go(current + 1); });
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
+    prevBtn?.addEventListener('click', () => goTo(current - 1));
+    nextBtn?.addEventListener('click', () => goTo(current + 1));
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => goTo(i)));
 
-    // Stay on the same screen when the window is resized or the phone is rotated
-    window.addEventListener('resize', function () {
-      track.scrollTo({ left: current * width(), behavior: 'auto' });
+    window.addEventListener('resize', () => {
+      track.scrollTo({ left: current * getWidth(), behavior: 'auto' });
     });
 
     setCurrent(0, false);

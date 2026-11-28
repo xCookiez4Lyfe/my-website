@@ -1,15 +1,21 @@
-// Floating connect button: pops the label up once per visit after a short pause
-(function () {
-  var fab = document.querySelector('.connect-fab');
+// Floating connect button: briefly displays the prompt once per session
+(() => {
+  const fab = document.querySelector('.connect-fab');
   if (!fab) return;
 
-  var seen = false;
-  try { seen = sessionStorage.getItem('connectPopped') === '1'; } catch (e) {}
-  if (seen) return;
+  try {
+    if (sessionStorage.getItem('connectPopped') === '1') return;
+  } catch {
+    // Ignore storage restrictions
+  }
 
-  setTimeout(function () {
+  setTimeout(() => {
     fab.classList.add('show');
-    try { sessionStorage.setItem('connectPopped', '1'); } catch (e) {}
-    setTimeout(function () { fab.classList.remove('show'); }, 6000);
+    try {
+      sessionStorage.setItem('connectPopped', '1');
+    } catch {
+      // Ignore storage restrictions
+    }
+    setTimeout(() => fab.classList.remove('show'), 6000);
   }, 3500);
 })();

@@ -1,18 +1,20 @@
-// Flip cards: tap or press Enter/Space to turn a card over
-(function () {
-  var cards = document.querySelectorAll('.flip-card');
+// Interactive flip cards: toggle front/back state and update accessible labels
+(() => {
+  const cards = document.querySelectorAll('.flip-card');
 
-  function updateLabel(card) {
-    var name = card.getAttribute('data-label') || 'Card';
-    var flipped = card.classList.contains('flipped');
-    card.setAttribute('aria-label', name + (flipped
+  const updateLabel = (card) => {
+    const name = card.getAttribute('data-label') || 'Card';
+    const isFlipped = card.classList.contains('flipped');
+    const stateText = isFlipped
       ? ': showing the back. Press to see the front.'
-      : ': showing the front. Press to see the back.'));
-  }
+      : ': showing the front. Press to see the back.';
 
-  cards.forEach(function (card) {
+    card.setAttribute('aria-label', `${name}${stateText}`);
+  };
+
+  cards.forEach((card) => {
     updateLabel(card);
-    card.addEventListener('click', function () {
+    card.addEventListener('click', () => {
       card.classList.toggle('flipped');
       updateLabel(card);
     });

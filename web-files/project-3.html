@@ -3,43 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sun Safety Campaign</title>
+  <title>Sun Safety Campaign | Thanish Janarthan</title>
   <meta name="description" content="A story-led website concept that gives the 1981 Slip, Slop, Slap! campaign a modern digital home. Designed in Figma and built in Webflow.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
   <script>
     document.documentElement.classList.add('js');
-    // Apply the saved theme (or the system preference) before the page paints
     try {
-      var t = localStorage.getItem('theme');
-      if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
-      if (t) document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
+      let theme = localStorage.getItem('theme');
+      if (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      if (theme) document.documentElement.setAttribute('data-theme', theme);
+    } catch {}
   </script>
 </head>
 <body>
 
   <header class="top">
     <a class="name" href="index.html">Thanish. J</a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="bars" aria-hidden="true"></span>
+    </button>
     <nav id="site-nav" aria-label="Main">
-      <a href="index.html#work" aria-current="page">Projects</a>
+      <a href="index.html#work">Projects</a>
       <a href="about.html">About</a>
     </nav>
     <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
     </button>
   </header>
 
   <main>
-
     <section class="cs-hero">
       <p class="eyebrow">Academic project</p>
       <h1>Cancer Council Australia: Sun Safety Campaign</h1>
-      <p class="cs-sub">A digital platform for the iconic &ldquo;Slip, Slop, Slap!&rdquo; campaign, using archived posters to teach sun safety to kids, parents and teachers.</p>
+      <p class="cs-sub">A digital platform for the iconic “Slip, Slop, Slap!” campaign, using archived posters to teach sun safety to kids, parents and teachers.</p>
 
       <dl class="facts">
         <div><dt>Project type</dt><dd>Campaign concept</dd></div>
@@ -48,20 +55,18 @@
         <div><dt>Tools</dt><dd>Figma, Webflow</dd></div>
       </dl>
 
-      <p class="tldr"><strong>Summary:</strong> The &ldquo;Slip, Slop, Slap!&rdquo; campaign never had a dedicated digital home. I designed and built a story-led website in Figma and Webflow, using historical posters to educate people about sun safety. The project earned a high distinction grade.</p>
+      <p class="tldr"><strong>Summary:</strong> The “Slip, Slop, Slap!” campaign never had a dedicated digital home. I designed and built a story-led website in Figma and Webflow, using historical posters to educate people about sun safety. <br><br> View the full website <a href="https://slip-slop-slap-reborn---thanishs-websit.webflow.io/">here</a>.</p>
     </section>
 
     <figure class="cs-cover">
-      <!-- Replace with: <img src="images/skin-cancer-website-cover.png" alt="Skin cancer education website on desktop and mobile"> -->
-      <div class="ph" role="img" aria-label="Skin cancer education website cover image">Cover image</div>
+      <img src="images/projects/Hero-sunsafety.png" alt="Skin cancer education website cover image">
     </figure>
 
     <section class="cs-section">
       <h2>The problem</h2>
       <div class="cs-body">
-        <!-- <p>The campaigns best-known materials date back to the 1980s, and sun safety facts are hard to make approachable.</p> -->
         <ul>
-          <li>The campaign&rsquo;s best-known materials date back to the 1980s, which were mostly TV ads and printed illustrations, and had no modern digital presence.</li>
+          <li>The campaign’s best-known materials date back to the 1980s, which were mostly TV ads and printed illustrations, and had no modern digital presence.</li>
           <li>Statistics about skin cancer can be intimidating and overwhelming for people. The facts had to become digestible without losing the purpose of spreading awareness.</li>
         </ul>
       </div>
@@ -71,8 +76,7 @@
       <h2>The goal</h2>
       <div class="cs-body">
         <ul>
-          <li>Digitalise and commemorate the 1981 campaign using archival posters from the Powerhouse Collection, to motivate younger generations to adopt sun-safe habits.</li>
-          <!-- <li>Use posters as a tool for educating parents and children about sun safety, by telling the story behind them.</li> -->
+          <li>Digitalise and commemorate the 1981 campaign using archived posters from the Powerhouse Collection, to motivate younger generations to adopt sun-safe habits.</li>
           <li>Simplify important safety tips with a fun and lighthearted tone that is inclusive and approachable for all ages.</li>
         </ul>
       </div>
@@ -99,14 +103,59 @@
     <section class="cs-section">
       <h2>Key features</h2>
       <div class="cs-body">
-        <div class="shots">
-          <figure class="shot"><div class="ph" role="img" aria-label="Sun Safety Guide with tabs">Safety guide</div><figcaption>Sun Safety Guide with tabs</figcaption></figure>
-          <figure class="shot"><div class="ph" role="img" aria-label="Donation form screen">Donation form</div><figcaption>Reworked donation form</figcaption></figure>
+        <div class="carousel carousel--wide" data-carousel role="region" aria-roledescription="carousel" aria-label="Key website screens">
+          <div class="carousel-stage">
+            <button type="button" class="carousel-btn prev" aria-label="Previous screen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+
+            <div class="carousel-track" tabindex="0" aria-label="Website screens. Swipe or use the arrow keys to move between them.">
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Tabbed Sun Safety Guide">
+                <div class="slide-media">
+                  <span class="slide-placeholder">Sun Safety Guide screen</span>
+                  <video src="images/projects/website-clip-2.mp4" alt="Sun Safety Guide page with content split into tabs" loop autoplay onerror="this.remove()">
+                </div>
+                <figcaption class="slide-text">
+                  <h3>Tabbed section</h3>
+                  <p>The Sun Safety Guide page was too long and caused scroll fatigue, especially on mobile. I separated content into different tabs, so readers can focus on one topic at a time.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Interactive elements">
+                <div class="slide-media">
+                  <span class="slide-placeholder">Interactive elements screen</span>
+                  <video src="images/projects/website-clip-1.mp4" alt="Website page showing colour changing text and a pop up info box" loop autoplay onerror="this.remove()">
+                </div>
+                <figcaption class="slide-text">
+                  <h3>Interactive elements</h3>
+                  <p>I added interactive elements such as the colour changing text and pop up info boxes to provide context to readers. It also keeps readers engaged as they have an element of exploration on the website.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Accessible donation form">
+                <div class="slide-media">
+                  <span class="slide-placeholder">Donation form screen</span>
+                  <video src="images/projects/website-clip-3.mp4" alt="Donation form page with labelled fields and a number input for the amount" loop autoplay onerror="this.remove()">
+                </div>
+                <figcaption class="slide-text">
+                  <h3>Accessible donation form</h3>
+                  <p>I added clear labels and placeholders, separated personal info from payment info, and used a number input field so people choose their own amount.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <button type="button" class="carousel-btn next" aria-label="Next screen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="carousel-count" aria-hidden="true">1 / 3</p>
+          <p class="sr-only" aria-live="polite" data-live></p>
         </div>
-        <ul>
-          <li><strong>Tabbed section:</strong> The Sun Safety Guide page was too long and caused scroll fatigue, especially on mobile. I separated content into different tabs, so readers can focus on one topic at a time.</li>
-          <li><strong>Accessible donation form:</strong> I added clear labels and placeholders, separated personal info from payment info, and swapped the dropdown for a number input so people choose their own amount.</li>
-        </ul>
       </div>
     </section>
 
@@ -116,7 +165,7 @@
         <div class="stats">
           <div class="stat"><strong>5</strong><span>historical artifacts featured on website</span></div>
           <div class="stat"><strong>100%</strong><span>responsive breakpoint coverage</span></div>
-          <div class="stat"><strong>6 &rarr; 5</strong><span>pages reduced to improve navigation flow</span></div>
+          <div class="stat"><strong>6 → 5</strong><span>pages reduced to improve navigation flow</span></div>
         </div>
         <p>The final version of the responsive Webflow site features 5 historical campaign posters that were extracted from the <strong>Powerhouse Collection</strong>. Merging related topics helped reduce the website page count and scroll fatigue, and the layout works across mobile breakpoints without clipping.</p>
       </div>
@@ -127,8 +176,7 @@
       <div class="cs-body">
         <ul>
           <li>Scope management is critical in UX. My early ambition led to compromises, like using free assets from <strong>Flaticon</strong> instead of custom illustrations.</li>
-          <li>Scaling back let me focus on the UX details: tabbed content, strong information architecture and form usability. That made the product stronger and more user-centred.</li>
-          </li>
+          <li>Scaling back let me focus on the UX details: tabbed content, strong information architecture and usability. That made the product stronger and more user-centred.</li>
         </ul>
       </div>
     </section>
@@ -138,27 +186,28 @@
       <a class="big" href="project-4.html">University Capstone Project</a>
       <a class="back" href="index.html#work">Back to all projects</a>
     </section>
-
   </main>
 
   <footer class="foot">
     <ul class="social">
-      <li><a href="#" aria-label="LinkedIn"><img src="images/logos/linkedin.png" alt="a greyscale linkedin icon" ></a></li>
-      <li><a href="#" aria-label="GitHub"><img src="images/logos/github.png" alt="a greyscale github icon" ></a></li>
-      <li><a href="mailto:thanishwarj@gmail.com" aria-label="Email"><img src="images/logos/mail.png" alt="a greyscale email icon" ></a></li>
+      <li><a href="#" aria-label="LinkedIn"><img src="images/logos/linkedin.png" alt=""></a></li>
+      <li><a href="#" aria-label="GitHub"><img src="images/logos/github.png" alt=""></a></li>
+      <li><a href="mailto:thanishwarj@gmail.com" aria-label="Email"><img src="images/logos/mail.png" alt=""></a></li>
     </ul>
     <p>© 2026 Thanish Janarthan</p>
   </footer>
 
-  <!-- Floating "connect" button -->
   <a class="connect-fab" href="about.html#contact" aria-label="Want to connect? Go to the contact section on the About page">
     <span class="connect-bubble" aria-hidden="true">Want to connect?</span>
     <span class="connect-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+      </svg>
     </span>
   </a>
 
   <script src="connect.js" defer></script>
+  <script src="carousel.js" defer></script>
   <script src="theme.js" defer></script>
   <script src="nav.js" defer></script>
 </body>
