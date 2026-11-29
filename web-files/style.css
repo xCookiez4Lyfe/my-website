@@ -1126,21 +1126,52 @@ body.bg-notebook::before {
 .btn-link {
   display: inline-block;
   padding: 0.55rem 1.25rem;
-  background: var(--accent);
+  background: var(--gold);
   color: var(--on-accent);
   border-radius: 999px;
   font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .btn-link::after {
   content: " \2192";
   display: inline-block;
+  margin-left: 0.45rem;
   transition: transform 0.2s;
 }
 
 .btn-link:hover::after,
 .btn-link:focus-visible::after {
   transform: translateX(4px);
+}
+
+/* External link buttons (e.g. "View the prototype" in the summary box) */
+.btn-link:hover,
+.btn-link:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-link--external::after {
+  content: " \2197";
+}
+
+.btn-link--external:hover::after,
+.btn-link--external:focus-visible::after {
+  transform: translate(3px, -3px);
+}
+
+/* Inside the summary box: own line, and keep the label colour (.tldr a would otherwise override it) */
+.tldr .btn-link {
+  display: block;
+  width: fit-content;
+  margin-top: 1.5rem;
+  color: var(--ink);
+}
+
+.tldr .btn-link:hover,
+.tldr .btn-link:focus-visible {
+  color: var(--on-accent);
 }
 
 .back-link {
