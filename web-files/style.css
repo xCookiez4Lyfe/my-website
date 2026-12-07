@@ -1416,6 +1416,17 @@ body.bg-notebook::before {
   clip-path: inset(5px round 12px);
 }
 
+.carousel--wide .slide-media img {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--tint);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  clip-path: inset(5px round 12px);
+}
+
 .slide-placeholder {
   display: grid;
   place-items: center;
